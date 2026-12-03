@@ -1,5 +1,3 @@
-let map = null;
-
 Vue.createApp({
     // Les données utiles
     data() {
@@ -34,34 +32,90 @@ Vue.createApp({
 
         //--------------------------------------------------- Affichage des points ---------------------------------------------------------
 
+        // // Lien vers la base de donnée du geoserver
+        // let urlPoints = 'http://localhost:8080/geoserver/objets/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=objets%3Apoints&outputFormat=application%2Fjson&maxFeatures=50';
 
-        // Lien vers la base de donnée du geoserver
-        let urlPoints = 'http://localhost:8080/geoserver/objets/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=objets%3Apoints&outputFormat=application%2Fjson&maxFeatures=50';
-
-        console.log(typeof urlPoints)
-
-        var points = new ol.layer.Vector({
-                source: new ol.source.Vector({
-                    url: urlPoints,
-                    format: new ol.format.GeoJSON(),
-                }),
-                style: [
-                    new ol.style.Style({
-                        image: new ol.style.Icon({
-                            src: '/assets/image/canon.png',
-                            scale: 0.1,
-                        })
-                    }),
-                    new ol.style.Style({
-                        image: new ol.style.Icon({
-                            src: '/assets/image/louise-michel.png',
-                            scale: 0.1,
-                        }),
-                    }),
+        let canon = new ol.layer.Vector({
+            source: new ol.source.Vector({
+                features: [
+                    new ol.Feature(
+                        new ol.geom.Point(
+                            ol.proj.fromLonLat([2.3401, 48.8863])
+                        )
+                    )
                 ]
-            });
-        map.addLayer(points);
-        console.log(typeof points.source)
+            }),
+            style: new ol.style.Style({
+                image: new ol.style.Icon({
+                    src: '/assets/image/canon.png',
+                    scale: 0.1,
+                })
+            }),
+        })
+        map.addLayer(canon);
+
+        let louiseM = new ol.layer.Vector({
+            source: new ol.source.Vector({
+                features: [
+                    new ol.Feature(
+                        new ol.geom.Point(
+                            ol.proj.fromLonLat([2.6038, 48.8554])
+                        )
+                    )
+                ]
+            }),
+            style: new ol.style.Style({
+                image: new ol.style.Icon({
+                    src: '/assets/image/louise-michel.png',
+                    scale: 0.1,
+                })
+            }),
+        })
+        map.addLayer(louiseM);
+
+        let armurerie = new ol.layer.Vector({
+            source: new ol.source.Vector({
+                features: [
+                    new ol.Feature(
+                        new ol.geom.Point(
+                            ol.proj.fromLonLat([2.6038, 48.8554])
+                        )
+                    )
+                ]
+            }),
+            style: new ol.style.Style({
+                image: new ol.style.Icon({
+                    src: '/assets/image/bouletcanon.png',
+                    scale: 0.1,
+                })
+            }),
+        })
+        map.addLayer(louiseM);
+
+
+
+        // var points = new ol.layer.Vector({
+        //         source: new ol.source.Vector({
+        //             url: urlPoints,
+        //             format: new ol.format.GeoJSON(),
+        //         }),
+        //         style: [
+        //             new ol.style.Style({
+        //                 image: new ol.style.Icon({
+        //                     src: '/assets/image/canon.png',
+        //                     scale: 0.1,
+        //                 })
+        //             }),
+        //             new ol.style.Style({
+        //                 image: new ol.style.Icon({
+        //                     src: '/assets/image/louise-michel.png',
+        //                     scale: 0.1,
+        //                 }),
+        //             }),
+        //         ]
+        //     });
+        // map.addLayer(points);
+
 
 
 
