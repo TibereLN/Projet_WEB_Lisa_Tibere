@@ -34,21 +34,36 @@ Vue.createApp({
 
         //--------------------------------------------------- Affichage des points ---------------------------------------------------------
 
+
         // Lien vers la base de donnée du geoserver
         let urlPoints = 'http://localhost:8080/geoserver/objets/ows?service=WFS&version=1.0.0&request=GetFeature&typeName=objets%3Apoints&outputFormat=application%2Fjson&maxFeatures=50';
 
+        console.log(typeof urlPoints)
+
         var points = new ol.layer.Vector({
-            source: new ol.source.Vector({
-                url: urlPoints,
-                format: new ol.format.GeoJSON(),
-            }),
-            style: new ol.style.Style({
-                image: new ol.style.Icon({
-                    src: '/assets/image/canon.png',
-                    scale: 0.1,
+                source: new ol.source.Vector({
+                    url: urlPoints,
+                    format: new ol.format.GeoJSON(),
                 }),
-            }),
-        });
+                style: [
+                    new ol.style.Style({
+                        image: new ol.style.Icon({
+                            src: '/assets/image/canon.png',
+                            scale: 0.1,
+                        })
+                    }),
+                    new ol.style.Style({
+                        image: new ol.style.Icon({
+                            src: '/assets/image/louise-michel.png',
+                            scale: 0.1,
+                        }),
+                    }),
+                ]
+            });
+        map.addLayer(points);
+        console.log(typeof points.source)
+
+
 
         // Récupération du premier objet avec une requête fetch à index.php qui nous renvoie l'objet situé dans la base de données
         fetch('/api/objets')
@@ -63,6 +78,7 @@ Vue.createApp({
         });
     },
 }).mount('#interaction');
+
 
 
 
