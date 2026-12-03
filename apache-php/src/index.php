@@ -23,10 +23,10 @@ Flight::route('GET /api/objets', function () {
     if (isset($_GET['id'])) {
         // Récupération d'un objet spécifique
         $sql = "SELECT * FROM objets WHERE id = $1";
-        $query = pg_query_params($link, $sql, $_GET['id']);
+        $query = pg_query_params($link, $sql, [$_GET['id']]);
     } else {
-        // Récupération des objets permettant de commencer le jeu, on vas dire que c'est uniquement le premier objet
-        $sql = "SELECT * FROM objets WHERE id = 1";
+        // Récupération des objets permettant de commencer le jeu, on vas dire que c'est uniquement les 3 premiers
+        $sql = "SELECT * FROM objets WHERE id <= 3";
         $query = pg_query($link, $sql);
     }
     // Récupération des résultats

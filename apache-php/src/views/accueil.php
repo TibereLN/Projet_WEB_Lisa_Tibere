@@ -24,12 +24,8 @@
 
         <div id="inventory"> 
             <h2>INVENTAIRE</h2>
-            <ul>
-                <!-- inventory = variable liste située dans acceuil.js  -->
-                <li v-for="item in inventory" :key="item.id">
-                    {{item.nom}}
-                </li>
-            </ul>
+            <!--<p v-if="boulet_taken">{{boulet_in_inventory.nom}}</p> -->
+            <!--<img v-if="boulet_taken" src={{boulet_in_inventory.lien_icone}} -->
         </div>
         <div id=map></div>
     </div>
