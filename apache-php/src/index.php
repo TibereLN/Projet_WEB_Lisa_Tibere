@@ -18,7 +18,6 @@ Flight::route('/', function() {
 Flight::route('GET /api/objets', function () {
     // Récupération du lien de connexion à la base de données POSTGRES
     $link = Flight::get('db');
-
     // Si un identifiant est fourni dans l'URL
     if (isset($_GET['id'])) {
         // Récupération d'un objet spécifique
@@ -29,6 +28,31 @@ Flight::route('GET /api/objets', function () {
         $sql = "SELECT * FROM objets WHERE id <= 3";
         $query = pg_query($link, $sql);
     }
+    // Récupération des résultats
+    $results = pg_fetch_all($query);
+    // Envoie du résultat en format JSON
+    Flight::json($results);
+});
+
+Flight::route('POST /api/score', function () {
+    // Récupération du lien de connexion à la base de données POSTGRES
+    $link = Flight::get('db');
+
+    // Récupération des paramètres de l'URL
+    $joueur = $_GET['joueur'];
+    $score = $_GET['score'];
+
+    // Insertion du score dans la base de données
+    $sql = "INSERT INTO joueurs (nom, score) VALUES ($1, $2)";
+    $query = pg_query_params($link, $sql, [$joueur, $score]);
+});
+
+Flight::route("GET /api/score", function () {
+    // Récupération du lien de connexion à la base de données POSTGRES
+    $link = Flight::get('db');
+    // Récupération des scores depuis la base de données
+    $sql = "SELECT * FROM joueurs ORDER BY score ASC LIMIT 5";
+    $query = pg_query($link, $sql);
     // Récupération des résultats
     $results = pg_fetch_all($query);
     // Envoie du résultat en format JSON

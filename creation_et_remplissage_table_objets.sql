@@ -1,7 +1,6 @@
 -- Active l'extension PostGIS si ce n'est pas déjà fait sur votre base
 CREATE EXTENSION IF NOT EXISTS postgis;
 
--- Création de la table
 CREATE TABLE objets (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom text NOT NULL,
@@ -19,5 +18,13 @@ VALUES
     ('Boulet', 2.369070386860893, 48.85304144989773, 'boulet.png', 10),
     ('Traité', 2.343104880857405, 48.8866959388633, 'traite.png', 10);
 
+CREATE TABLE joueurs (
+    id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    nom text NOT NULL,
+    score double precision NOT NULL
+);
 
+INSERT INTO joueurs (nom, score)
+VALUES
+    ('Lisa', 1);
 

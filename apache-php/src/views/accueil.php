@@ -24,10 +24,17 @@
 
         <div id="inventory"> 
             <h2>INVENTAIRE</h2>
-            <!--<p v-if="boulet_taken">{{boulet_in_inventory.nom}}</p> -->
-            <!--<img v-if="boulet_taken" src={{boulet_in_inventory.lien_icone}} -->
+            <img v-if="lien_image_boulet_for_inventory" :src="'/assets/images/' + lien_image_boulet_for_inventory">
         </div>
         <div id=map></div>
+        <div id="hall_of_fame">
+            <h2>HALL OF FAME</h2>
+            <ul v-for="score in scores" :key="score.id">
+                <li>
+                    {{ score.nom }} - {{ score.score }}
+                </li>
+            </ul>
+        </div>
     </div>
 
     <footer> 

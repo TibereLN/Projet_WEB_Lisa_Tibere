@@ -1,12 +1,14 @@
 // Source qui contiendra les objets
 let objetsSource = new ol.source.Vector();
+// Détéction du temps passé sur la page à résoudre le jeu
+let startTime = Date.now();
 
 Vue.createApp({
     // Les données utiles
     data() {
         return {
-            boulet_taken: true,
-            boulet_in_inventory: null
+            lien_image_boulet_for_inventory: null,
+            scores: []
         };
     },
     mounted() {
@@ -38,8 +40,6 @@ Vue.createApp({
         const objetsLayer = new ol.layer.Vector({
             source: objetsSource
         });
-
-        // Ajout de la couche à la carte
         map.addLayer(objetsLayer);
 
         // Fonction pour ajouter un objet à la carte
@@ -74,7 +74,80 @@ Vue.createApp({
             objetsSource.addFeature(feature);
         }
 
-        // Récupération des objets depuis l'API
+        // Création du popup
+        const popupElement = document.createElement('div');
+        popupElement.className = 'objet-popup';
+        const popup = new ol.Overlay({
+            element: popupElement,
+            positioning: 'bottom-center',
+            offset: [0, -20],
+            autoPan: true
+        });
+        map.addOverlay(popup);
+        // Fonction pour afficher le popup 
+        function afficherPopup(contenu, coordonnees) {
+            popupElement.replaceChildren();
+            popupElement.textContent = contenu;
+            popup.setPosition(coordonnees);
+        }
+        
+
+        function afficherFormulaireArmurerie(coordonnees) {
+            popupElement.replaceChildren();
+            const formulaire = document.createElement('form');
+            formulaire.innerHTML = `
+                <h3>Armurerie</h3>
+                <label for="code">Entrez le code :</label>
+                <input type="text" id="code" name="code" required>
+                <button type="submit">Valider</button>
+            `;
+            formulaire.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const code = formulaire.querySelector('#code').value;
+                if (code === "1312") {
+                    afficherPopup("Code correct !", coordonnees);
+                    // Appartition du boulet
+                    fetch('/api/objets/?id=4')
+                    .then(reponse => reponse.json())
+                    .then(result => {
+                        afficher_objet(result[0]);
+                    });
+                } 
+                else {
+                    afficherPopup("Code incorrect !", coordonnees);
+                }
+            });
+            popupElement.appendChild(formulaire);
+            popup.setPosition(coordonnees);
+        }
+
+        function afficherFormulaireNomJoueur(coordonnees) {
+            // Fin du jeu, on calcule le temps écoulé
+            const elapsedTime = Date.now() - startTime;
+            const score = elapsedTime / 1000; // Convertir en secondes
+            popupElement.replaceChildren();
+            const formulaire = document.createElement('form');
+            formulaire.innerHTML = `
+                <h3>Fin du jeu !</h3>
+                <label for="nom">Entrez votre nom :</label>
+                <input type="text" id="nom" name="nom" required>
+                <button type="submit">Valider</button>
+            `;
+            formulaire.addEventListener('submit', (e) => {
+                afficherPopup("Bravo !", coordonnees);
+                e.preventDefault();
+                const nom = formulaire.querySelector('#nom').value;
+                // Ici, vous pouvez envoyer le nom du joueur au serveur ou effectuer d'autres actions
+                // Envoi du score au serveur
+                fetch('/api/score/?joueur=' + nom + '&score=' + score, {
+                    method: 'POST',
+                });
+            });
+            popupElement.appendChild(formulaire);
+            popup.setPosition(coordonnees);
+        }
+
+        // Récupération des objets de base depuis l'API
         fetch('/api/objets')
             .then(reponse => reponse.json())
             .then(result => {
@@ -82,6 +155,14 @@ Vue.createApp({
                 result.forEach(objet => {
                     afficher_objet(objet);
                 });
+        });
+
+        // Récupération des scores depuis l'API
+        fetch('/api/score')
+            .then(reponse => reponse.json())
+            .then(result => {
+                // Mise à jour des scores dans l'application Vue
+                this.scores = result;
         });
 
     // Interaction avec les objets de la carte
@@ -105,41 +186,45 @@ Vue.createApp({
         switch (objet.nom) {
             case "Canon":
                 // Vérifier si le joueur possède le boulet
-                if (this.boulet_taken) {
+                if (this.lien_image_boulet_for_inventory) {
                     // Appartition du traité
                     fetch('/api/objets/?id=5')
                     .then(reponse => reponse.json())
                     .then(result => {
                         afficher_objet(result[0]);
                     });
+                    this.lien_image_boulet_for_inventory = null; // Retirer le boulet de l'inventaire
+                }
+                // On appelle l’API pour connaître l’objet bloquant et l’indice associé
+                else {
+                    fetch('/api/objets/?id=4')
+                    .then(reponse => reponse.json())
+                    .then(result => {
+                        alert("Il me manque : "+result[0].nom);
+                    });
+                    
                 }
                 break;
-            case "Armurerie": //////////////////////////////////////////// A FAIRE
-                console.log("Armurerie cliquée");
-                break;
-            case "Louise Michel": //////////////////////////////////////////// A FAIRE
-                // Élément HTML du popup
-                const popupElement = document.createElement('div');
-                popupElement.className = 'objet-popup';
-
-                // Création de l'overlay
-                const popup = new ol.Overlay({
-                    element: popupElement,
-                    positioning: 'bottom-center',
-                    offset: [0, -20],
-                    autoPan: true
+            case "Armurerie":
+                // Recherche du nom de l'objet qui donne le code
+                fetch('/api/objets/?id=3')
+                .then(reponse => reponse.json())
+                .then(result => {
+                    alert("Il me faut le code donné par : "+result[0].nom);
                 });
-                popupElement.textContent = "CODE = 123";
-                // Positionnement géographique
-                //popup.setPosition(coordonnees);
-                // Ajout du popup à la carte
-                map.addOverlay(popup);
+                afficherFormulaireArmurerie(e.coordinate);
                 break;
-            case "Boulet": //////////////////////////////////////////// A FAIRE
-                console.log("Boulet récupéré");
+            case "Louise Michel":
+                afficherPopup("Code = 1312", e.coordinate);
                 break;
-            case "Traité": //////////////////////////////////////////// A FAIRE
-                console.log("Traité cliqué");
+            case "Boulet":
+                // Ajout dans l'inventaire
+                this.lien_image_boulet_for_inventory = objet.fichier_image    
+                // Suppression du boulet de la carte
+                objetsSource.removeFeature(feature);
+                break;
+            case "Traité": 
+                afficherFormulaireNomJoueur(e.coordinate);
                 break;
             }
         });
