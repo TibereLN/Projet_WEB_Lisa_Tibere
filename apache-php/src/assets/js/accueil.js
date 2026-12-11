@@ -44,13 +44,13 @@ Vue.createApp({
 
         // Fonction pour ajouter un objet à la carte
         const afficher_objet = (objet) => {
+            // Création de la géométrie à partir du GeoJSON
+            const formatGeoJSON = new ol.format.GeoJSON();
             // Création de la géométrie du point
-            const point = new ol.geom.Point(
-                ol.proj.fromLonLat([
-                    Number(objet.lon),
-                    Number(objet.lat)
-                ])
-            );
+            const point = formatGeoJSON.readGeometry(objet.geom, {
+                dataProjection: 'EPSG:4326',
+                featureProjection: map.getView().getProjection()
+            });
             // Création du marqueur
             const feature = new ol.Feature({
                 geometry: point
@@ -227,6 +227,30 @@ Vue.createApp({
                 afficherFormulaireNomJoueur(e.coordinate);
                 break;
             }
+        });
+
+        //Affichage de la heatmap des objets sur la carte
+        heatmapLayer = new ol.layer.Image({
+            source: new ol.source.ImageWMS({
+                url: 'http://localhost:8080/geoserver/wms',
+                params: {
+                    'LAYERS': 'Projet_WEB:objets',
+                    'STYLES': 'heatmap',
+                    'FORMAT': 'image/png',
+                    'TRANSPARENT': true
+                },
+                serverType: 'geoserver'
+            }),
+            opacity: 0.7,
+            visible: false
+        });
+        map.addLayer(heatmapLayer);
+
+        // Gestion de la case à cocher
+        const checkbox = document.querySelector('#heatmap-checkbox');
+        checkbox.addEventListener('change', (event) => {
+            const afficher = event.target.checked;
+            heatmapLayer.setVisible(afficher);
         });
     },
 }).mount('#interaction');

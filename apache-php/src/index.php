@@ -21,16 +21,21 @@ Flight::route('GET /api/objets', function () {
     // Si un identifiant est fourni dans l'URL
     if (isset($_GET['id'])) {
         // Récupération d'un objet spécifique
-        $sql = "SELECT * FROM objets WHERE id = $1";
+        $sql = "SELECT id, nom, ST_AsGeoJSON(geom) AS geom, fichier_image,niveau_zoom FROM objets WHERE id = $1";
         $query = pg_query_params($link, $sql, [$_GET['id']]);
     } else {
         // Récupération des objets permettant de commencer le jeu, on vas dire que c'est uniquement les 3 premiers
-        $sql = "SELECT * FROM objets WHERE id <= 3";
+        $sql = "SELECT id, nom, ST_AsGeoJSON(geom) AS geom, fichier_image, niveau_zoom FROM objets WHERE id <= 3";
         $query = pg_query($link, $sql);
     }
     // Récupération des résultats
     $results = pg_fetch_all($query);
-    // Envoie du résultat en format JSON
+    // Conversion du GeoJSON en objet
+    foreach ($results as &$objet) {
+        $objet['geom'] = json_decode($objet['geom']);
+    }
+    unset($objet);
+    // Envoi du résultat en format JSON
     Flight::json($results);
 });
 

@@ -26,7 +26,14 @@
             <h2>INVENTAIRE</h2>
             <img v-if="lien_image_boulet_for_inventory" :src="'/assets/images/' + lien_image_boulet_for_inventory">
         </div>
-        <div id=map></div>
+        <div id=map>
+            <div id="heatmap-checkbox">
+                <label>
+                    <input type="checkbox" v-model="afficher_heatmap">
+                    Afficher la heatmap
+                </label>
+            </div>
+        </div>
         <div id="hall_of_fame">
             <h2>HALL OF FAME</h2>
             <ul v-for="score in scores" :key="score.id">
