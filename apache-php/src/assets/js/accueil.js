@@ -16,8 +16,8 @@ Vue.createApp({
         map = new ol.Map({
             target: 'map',
             view: new ol.View({
-                center: ol.proj.fromLonLat([2.35, 48.85]),
-                zoom: 12
+                center: ol.proj.fromLonLat([2.3417616308098244, 48.886864293679274]),
+                zoom: 15
             }),
             layers: [
                 // Fond de carte Cassini
@@ -92,12 +92,17 @@ Vue.createApp({
         }
         
 
-        function afficherFormulaireArmurerie(coordonnees) {
+        function afficherFormulaireArmurerie(coordonnees, nom) {
             popupElement.replaceChildren();
             const formulaire = document.createElement('form');
             formulaire.innerHTML = `
                 <h3>Armurerie</h3>
-                <label for="code">Entrez le code :</label>
+                <p> Il manque le code donné par :
+                `
+                +nom+
+                `
+                . Trouve la dans le plus joli château de la banlieue Parisienne. </p>
+                <label for="code">Quel est le code de l'armurerie :</label>
                 <input type="text" id="code" name="code" required>
                 <button type="submit">Valider</button>
             `;
@@ -105,7 +110,7 @@ Vue.createApp({
                 e.preventDefault();
                 const code = formulaire.querySelector('#code').value;
                 if (code === "1312") {
-                    afficherPopup("Code correct !", coordonnees);
+                    afficherPopup("Code correct ! Voilà ton boulet de canon : ", coordonnees);
                     // Appartition du boulet
                     fetch('/api/objets/?id=4')
                     .then(reponse => reponse.json())
@@ -128,8 +133,8 @@ Vue.createApp({
             popupElement.replaceChildren();
             const formulaire = document.createElement('form');
             formulaire.innerHTML = `
-                <h3>Fin du jeu !</h3>
-                <label for="nom">Entrez votre nom :</label>
+                <h3>Félicitation !</h3>
+                <label for="nom"> Quel est ton nom, Révolutionnaire ?</label>
                 <input type="text" id="nom" name="nom" required>
                 <button type="submit">Valider</button>
             `;
@@ -200,7 +205,7 @@ Vue.createApp({
                     fetch('/api/objets/?id=4')
                     .then(reponse => reponse.json())
                     .then(result => {
-                        alert("Il me manque : "+result[0].nom);
+                        afficherPopup("Il me manque : " + result[0].nom + ". Trouve le à plus célèbre des prisons de Paris...", e.coordinate);
                     });
                     
                 }
@@ -210,12 +215,11 @@ Vue.createApp({
                 fetch('/api/objets/?id=3')
                 .then(reponse => reponse.json())
                 .then(result => {
-                    alert("Il me faut le code donné par : "+result[0].nom);
+                    afficherFormulaireArmurerie(e.coordinate, result[0].nom);
                 });
-                afficherFormulaireArmurerie(e.coordinate);
                 break;
             case "Louise Michel":
-                afficherPopup("Code = 1312", e.coordinate);
+                afficherPopup("Je comprends ta quête, révolutionnaire ! Voici le code de l'armurerie : 1312", e.coordinate);
                 break;
             case "Boulet":
                 // Ajout dans l'inventaire

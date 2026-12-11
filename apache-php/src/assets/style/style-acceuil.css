@@ -6,51 +6,66 @@ PALETTE DE COULEUR :
 #1A150F : noir 
 #F9F6EF : blanc
 
-/* Structure de la page : différentes boîtes, leur couleurs et leur positionnement*/
+/* Structure de la page : différentes boîtes et leur positionnement*/
+body{
+    display:grid;
 
+    grid-template-columns: 1fr; /* 1 colonnes */
+    grid-template-rows: 0.5fr 2fr 0.5fr; /* 3 lignes */
+}
+
+header{
+    grid-column: 1;
+    grid-row: 1;
+}
+
+footer{
+    grid-column: 1;
+    grid-row: 3;
+}
+
+#interaction {
+    grid-column: 1;
+    grid-row: 2;
+
+    display: grid;
+    grid-template-columns: 1fr 40vh;
+    grid-template-rows: 1fr 1fr;
+}
+
+    #map {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+    }
+
+    #inventory {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    #hall_of_fame {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+
+/* Couleurs des boîtes */
 html{
     background-color: #1A150F;
 }
 
-header{
-    height : 200px;
-}
-
-footer{
-    height : 100px;
-}
-
-header, footer, #hall_of_fame{
+header, footer{
     margin-top: 5px;
     margin-bottom:5px;
     margin-left:3px;
     margin-right:3px;
-
+    
     background: linear-gradient(#BF1717, #D93636);
     border-radius: 2px;
     box-shadow: 1px 1px 10px #1A150F;
 }
 
-#interaction {
-    height : 500px;
-    display: grid;
-    grid-template-columns: 1fr 250px; /* 2 colonnes */
-    grid-template-rows: 1fr 1fr; /* 2 lignes */
-}
-
-#hall_of_fame {
-    grid-column: 1 / span 2;
-    grid-row: 2;
-}
-
-#map {
-    grid-column: 1;
-    grid-row: 1;    
-}
-
-#inventory{
-    grid-column: 2;
-    grid-row: 1;   
+#inventory, #hall_of_fame{
 
     margin-top: 5px;
     margin-bottom:5px;
@@ -65,6 +80,7 @@ header, footer, #hall_of_fame{
     box-sizing: border-box;
     box-shadow: 1px 1px 5px black;
 }
+
 
 /* Paramètres des textes */
 html{

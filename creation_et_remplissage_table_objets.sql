@@ -1,5 +1,6 @@
 CREATE EXTENSION IF NOT EXISTS postgis;
 
+---------------------------- Création de la table d'objets à trouver ----------------------
 CREATE TABLE objets (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom text NOT NULL,
@@ -16,6 +17,8 @@ VALUES
   ('Boulet', ST_SetSRID(ST_MakePoint(2.369070386860893, 48.85304144989773), 4326), 'boulet.png', 10),
   ('Traité', ST_SetSRID(ST_MakePoint(2.343104880857405, 48.8866959388633), 4326), 'traite.png', 10);
 
+
+--------------------------- Création de la liste de joueur pour le Wall of Fame ----------------------
 CREATE TABLE joueurs (
     id integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     nom text NOT NULL,
@@ -24,5 +27,5 @@ CREATE TABLE joueurs (
 
 INSERT INTO joueurs (nom, score)
 VALUES
-    ('Lisa', 1);
+    ('Tibère', 1);
 
