@@ -18,6 +18,7 @@
 <body>
     <header> 
         <h1> COMMUNE DE PARIS </h1>
+        <p>Horreur ! Le soldats d'Adolphe Thiers veulent envahir Paris... Trouve les boulets de canon pour empêcher cela et instituer la commune !</p>
     </header>
 
     <div id="interaction">
@@ -26,15 +27,18 @@
             <h2>INVENTAIRE</h2>
             <img v-if="lien_image_boulet_for_inventory" :src="'/assets/images/' + lien_image_boulet_for_inventory">
         </div>
+
         <div id=map></div>
+
         <div id="hall_of_fame">
-            <h2>HALL OF FAME</h2>
-            <ul v-for="score in scores" :key="score.id">
-                <li>
-                    {{ score.nom }} - {{ score.score }}
-                </li>
-            </ul>
+        <h2>HALL OF FAME</h2>
+        <ol v-for="score in scores" :key="score.id">
+            <li>
+                {{ score.nom }} - {{ score.score }}
+            </li>
+        </ol>
         </div>
+        
     </div>
 
     <footer> 
