@@ -38,8 +38,8 @@ Vue.createApp({
 
         // Création de la couche contenant les objets
         const objetsLayer = new ol.layer.Vector({
-            source: objetsSource
-        });
+            source: objetsSource,
+        })
         map.addLayer(objetsLayer);
 
         // Fonction pour ajouter un objet à la carte
@@ -53,7 +53,9 @@ Vue.createApp({
             );
             // Création du marqueur
             const feature = new ol.Feature({
-                geometry: point
+                geometry: point,
+                minZoom: objet.niveau_zoom,
+                maxZoom: 16,
             });
             // Association des informations de l'objet
             feature.set('objet', objet);
@@ -70,6 +72,7 @@ Vue.createApp({
 
             });
             feature.setStyle(style);
+
             // Ajout du marqueur à la source vectorielle
             objetsSource.addFeature(feature);
         }

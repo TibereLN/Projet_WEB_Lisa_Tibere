@@ -13,11 +13,11 @@ CREATE TABLE objets (
 
 INSERT INTO objets (nom, lon, lat, fichier_image, niveau_zoom)
 VALUES 
-    ('Canon', 2.3431236145340537, 48.88617843167782, 'canon.png', 10),
+    ('Canon', 2.3431236145340537, 48.88617843167782, 'canon.png', 16),
     ('Armurerie', 2.3691389324686254, 48.85317743642534, 'armurerie.jpg', 10),
-    ('Louise Michel', 2.6041418545121138, 48.8532324587081, 'louise_michel.png', 10),
+    ('Louise Michel', 2.6041418545121138, 48.8532324587081, 'louise_michel.png', 9),
     ('Boulet', 2.369070386860893, 48.85304144989773, 'boulet.png', 10),
-    ('Traité', 2.343104880857405, 48.8866959388633, 'traite.jpg', 10);
+    ('Traité', 2.343104880857405, 48.8866959388633, 'traite.jpg', 16);
 
 
 --------------------------- Création de la liste de joueur pour le Wall of Fame ----------------------
