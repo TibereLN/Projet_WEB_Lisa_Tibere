@@ -1,0 +1,22 @@
+<layer>
+  <name>objets</name>
+  <id>LayerInfoImpl-4af49fc6:1a26448b40d:-7ffe</id>
+  <type>VECTOR</type>
+  <defaultStyle>
+    <id>StyleInfoImpl-4af49fc6:1a26448b40d:-7ffa</id>
+  </defaultStyle>
+  <styles class="linked-hash-set">
+    <style>
+      <id>StyleInfoImpl-4af49fc6:1a26448b40d:-7ffa</id>
+    </style>
+  </styles>
+  <resource class="featureType">
+    <id>FeatureTypeInfoImpl-4af49fc6:1a26448b40d:-7fff</id>
+  </resource>
+  <attribution>
+    <logoWidth>0</logoWidth>
+    <logoHeight>0</logoHeight>
+  </attribution>
+  <dateCreated>2026-12-11 08:57:41.210 UTC</dateCreated>
+  <dateModified>2026-12-11 09:54:28.889 UTC</dateModified>
+</layer>

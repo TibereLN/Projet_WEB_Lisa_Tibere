@@ -1,8 +1,67 @@
-# Docker Starter Kit
+# Projet WEB de Lisa & Tibère
+
+## Présentation du projet
+
+Nous avons réalisé un escape game sur le thème de la **Commune de Paris**
+
+## Consignes de déploiement
+
+1. Récuperer le projet en local : 
+```sh
+# Lancer ce script dans un terminal dans le dossier voulu
+git clone https://github.com/TibereLN/Projet_WEB_Lisa_Tibere
+```
+
+2. Se connecter sur _pgadmin_ et lancer le script SQL : `./db/backup.sql`. Si ce script ne fonctionne pas, lancer le script : `./db/creation_et_remplissage_table_objets.sql`
+
+3. Se connecter sur le _geoserver_ et importer le workspace : `./geoserver-workspaces`
+
+4. Lancer le site web `http://localhost:1234/`
+
+5. **Jouer au jeu !**
+
+## Justification des choix techniques
+
+### Implémentation de la base de données
+
+Nous n'avons pas implémenté le même modèle conceptuel de données proposé dans le sujet, préférant faire notre propore implémentation. 
+Etant donné le faible nombre d'objets que nous avions besoin pour notre jeu, nous n'avons pas définit de classe générale pour les objets bloqués par un code ou bien les objets bloqués par un objets car nous avons un seul objet de ces types 
+
+#### Table **objet**
+
+Cette table contient plusieurs attributs :
+
+1. **nom** : Le nom de l'objet, utile pour l'afficher dans les indices, savoir avec quel objet on intérragit lorsque l'on clique sur la carte. 
+
+2. **geom** : Géométrie de l'objet, utile pour le positionner sur la carte lorsqu'on le créer.
+
+3. **fichier_image** : Lien vers l'image de l'objet pour l'afficher sur la carte lorsqu'on le créer.
+
+4. **niveau_zoom** : Niveau de zoom minimum à partir duquel l'objet apparaît lorsqu'on zoom sur la carte.
+
+
+
+#### Table **joueur**
+
+## Solution des énigmes 
+
+L'objectif est de trouver un **Boulet de canon** et l'utiliser dans le **Canon** pour terminer le jeu. Plusieurs étapes sont nécessaires :
+
+1. Cliquer sur **Louise Michel** située au _Château de Champs sur Marne_, elle donne un code.
+
+2. Utiliser le code `1312` sur l'**Armurerie** située à _Bastille_, celle-ci libère le **Boulet de canon**, situé juste à côté.
+
+3. Récupérer le **Boulet de canon**, celui-ci se place dans l'inventaire.
+
+4. Aller voir le **Canon** situé à _Montmartre_ et cliquer dessus en ayant le **Boulet de canon** dans l'inventaire. Il libère le **Traité** situé juste à côté.
+
+5. Cliquer sur le **Traité** pour finir le jeu, rentrer son nom pour être enregitrer dans la BDD.
+
+## Informations sur la structure du Docker
 
 Construit un environnement Docker avec Apache+PHP+Flight, Postgres/PostGIS, pgAdmin, GeoServer.
 
-## Structure générale
+### Structure générale
 
 L’environnement est composé de 5 services (définis dans `docker-compose.yml`) :
 
@@ -14,38 +73,38 @@ L’environnement est composé de 5 services (définis dans `docker-compose.yml`
 | **GeoServer**          | geoserver   | Serveur cartographique (WMS, WFS, WCS)  | `8080:8080`                 | `geoserver_data:/opt/geoserver/data_dir` |
 | **GDAL**               | gdal        | Librairie de conversion de données géo  |                             | `./data:/data`
 
-## Détails des services
+### Détails des services
 
-### Apache+PHP+Flight
+#### Apache+PHP+Flight
 
 - basé sur `./apache-php/Dockerfile`
 - fichiers sources dans `./apache-php/src`
 - http://localhost:1234
 
-### Postgres+PostGIS
+#### Postgres+PostGIS
 
 - user: `postgres`, pass: `postgres`, base: `mydb`, port: `5432`
 - exécute `./db/init.sql` au premier démarrage (contruit une table points, avec 3 points)
 
-### pgadmin
+#### pgadmin
 
 - user: `admin@admin.com`, pass: `admin`
 - permet de se connecter à postgres si besoin (host `db`, port `5432`, user/pass, sans SSL)
 - http://localhost:5050
 
-### GeoServer
+#### GeoServer
 
 - user: `admin`, pass: `geoserver`
 - http://localhost:8080/geoserver
 
-### GDAL
+#### GDAL
 
 - permet de faire des transformations de rasters ou vecteurs
 - accède au dossier `./data`
 - ouvrir un shell dans le conteneur: `docker compose run --rm -it gdal sh`
 - exécuter des commandes GDAL
 
-## Volumes & persistance
+### Volumes & persistance
 
 Les volumes Docker permettent de conserver les données même si le conteneur est supprimé et/ou relancé :
 
@@ -64,7 +123,7 @@ volumes:
 - `pgadmin_data` stocke les données pgadmin (connexions)
 - `geoserver_data` stocke la configuration GeoServer (workspaces)
 
-## Commandes de base
+### Commandes de base
 
 ```sh
 # lance la stack Docker
@@ -76,7 +135,7 @@ docker compose down
 docker compose down -v # supprime en plus les volumes
 ```
 
-## Sauvegarde
+### Sauvegarde
 
 Pour récupérer en local les données de la BDD et de GeoServer, exécutez les scripts respectifs depuis la racine du projet
 

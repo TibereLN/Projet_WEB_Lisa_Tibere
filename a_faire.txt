@@ -1,5 +1,4 @@
 - modifier taille boulet dans inventaire
 - adapter taile images sur la carte
 - afficher objet en fonction de leur niveau de zoom
-- modifier fonction de score ou pas ?(nombre de secondes x ou 1/x ou 1/0.001x ???)
 - compléter readme pour expliquer ce qu'on a fait

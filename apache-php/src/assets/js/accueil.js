@@ -42,40 +42,33 @@ Vue.createApp({
         })
         map.addLayer(objetsLayer);
 
-        // Fonction pour ajouter un objet à la carte
         const afficher_objet = (objet) => {
-            // Création de la géométrie à partir du GeoJSON
             const formatGeoJSON = new ol.format.GeoJSON();
-            // Création de la géométrie du point
             const point = formatGeoJSON.readGeometry(objet.geom, {
                 dataProjection: 'EPSG:4326',
                 featureProjection: map.getView().getProjection()
             });
-            // Création du marqueur
             const feature = new ol.Feature({
-                geometry: point,
-                minZoom: objet.niveau_zoom,
-                maxZoom: 16,
+                geometry: point
             });
-            // Association des informations de l'objet
             feature.set('objet', objet);
-            // Définition du style du marqueur
-            const style = new ol.style.Style({
-                image: new ol.style.Icon({
-                    // Chemin de l'image
-                    src: '/assets/images/' + objet.fichier_image,
-                    // Point d'ancrage : milieu inférieur
-                    anchor: [0.5, 1],
-                    // Taille de l'image
-                    scale: 0.1
-                })
 
+            // Style dynamique selon le niveau de zoom
+            feature.setStyle((feature, resolution) => {
+                const zoom = map.getView().getZoom();
+                if (zoom < objet.niveau_zoom) {
+                    return null;
+                }
+                return new ol.style.Style({
+                    image: new ol.style.Icon({
+                        src: '/assets/images/' + objet.fichier_image,
+                        anchor: [0.5, 1],
+                        scale: 0.1
+                    })
+                });
             });
-            feature.setStyle(style);
-
-            // Ajout du marqueur à la source vectorielle
             objetsSource.addFeature(feature);
-        }
+        };
 
         // Création du popup
         const popupElement = document.createElement('div');
