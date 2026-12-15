@@ -37,8 +37,8 @@
         </div>
         <div id="hall_of_fame">
         <h2>HALL OF FAME</h2>
-        <ol v-for="score in scores" :key="score.id">
-            <li>
+        <ol>
+            <li v-for="score in scores" :key="score.id">
                 {{ score.nom }} - {{ score.score }}
             </li>
         </ol>

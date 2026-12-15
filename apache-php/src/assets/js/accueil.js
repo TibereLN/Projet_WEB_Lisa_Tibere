@@ -42,17 +42,23 @@ Vue.createApp({
         })
         map.addLayer(objetsLayer);
 
+        // Fonction pour ajouter un objet à la carte
         const afficher_objet = (objet) => {
+            // Création de la géométrie à partir du GeoJSON
             const formatGeoJSON = new ol.format.GeoJSON();
+            // Création de la géométrie du point
             const point = formatGeoJSON.readGeometry(objet.geom, {
                 dataProjection: 'EPSG:4326',
                 featureProjection: map.getView().getProjection()
             });
-            const feature = new ol.Feature({
-                geometry: point
-            });
-            feature.set('objet', objet);
 
+            // Création du marqueur
+            const feature = new ol.Feature({
+                geometry: point,
+            });
+            
+            // Association des informations de l'objet
+            feature.set('objet', objet);
             // Style dynamique selon le niveau de zoom
             feature.setStyle((feature, resolution) => {
                 const zoom = map.getView().getZoom();
@@ -67,8 +73,10 @@ Vue.createApp({
                     })
                 });
             });
+
+            // Ajout du marqueur à la source vectorielle
             objetsSource.addFeature(feature);
-        };
+        }
 
         // Création du popup
         const popupElement = document.createElement('div');
@@ -86,7 +94,6 @@ Vue.createApp({
             popupElement.textContent = contenu;
             popup.setPosition(coordonnees);
         }
-        
 
         function afficherFormulaireArmurerie(coordonnees, nom) {
             popupElement.replaceChildren();
