@@ -1,0 +1,63 @@
+<featureType>
+  <id>FeatureTypeInfoImpl-4af49fc6:1a26448b40d:-7fff</id>
+  <name>objets</name>
+  <nativeName>objets</nativeName>
+  <namespace>
+    <id>NamespaceInfoImpl-5be75020:1a1f3eb3824:-7ff4</id>
+  </namespace>
+  <title>objets</title>
+  <keywords>
+    <string>features</string>
+    <string>objets</string>
+  </keywords>
+  <srs>EPSG:4326</srs>
+  <nativeBoundingBox>
+    <minx>2.343104880857405</minx>
+    <maxx>2.604141854512114</maxx>
+    <miny>48.85304144989773</miny>
+    <maxy>48.8866959388633</maxy>
+    <crs>EPSG:4326</crs>
+  </nativeBoundingBox>
+  <latLonBoundingBox>
+    <minx>2.343104880857405</minx>
+    <maxx>2.604141854512114</maxx>
+    <miny>48.85304144989773</miny>
+    <maxy>48.8866959388633</maxy>
+    <crs>EPSG:4326</crs>
+  </latLonBoundingBox>
+  <projectionPolicy>FORCE_DECLARED</projectionPolicy>
+  <enabled>true</enabled>
+  <metadata>
+    <entry key="elevation">
+      <dimensionInfo>
+        <enabled>false</enabled>
+      </dimensionInfo>
+    </entry>
+    <entry key="DirectDownload.Key">
+      <directDownloadSettings>
+        <directDownloadEnabled>false</directDownloadEnabled>
+        <maxDownloadSize>0</maxDownloadSize>
+      </directDownloadSettings>
+    </entry>
+    <entry key="time">
+      <dimensionInfo>
+        <enabled>false</enabled>
+      </dimensionInfo>
+    </entry>
+    <entry key="cachingEnabled">false</entry>
+  </metadata>
+  <store class="dataStore">
+    <id>DataStoreInfoImpl-4af49fc6:1a26448b40d:-8000</id>
+  </store>
+  <serviceConfiguration>false</serviceConfiguration>
+  <simpleConversionEnabled>false</simpleConversionEnabled>
+  <internationalTitle/>
+  <internationalAbstract/>
+  <maxFeatures>0</maxFeatures>
+  <numDecimals>0</numDecimals>
+  <padWithZeros>false</padWithZeros>
+  <forcedDecimal>false</forcedDecimal>
+  <overridingServiceSRS>false</overridingServiceSRS>
+  <skipNumberMatched>false</skipNumberMatched>
+  <circularArcPresent>false</circularArcPresent>
+</featureType>

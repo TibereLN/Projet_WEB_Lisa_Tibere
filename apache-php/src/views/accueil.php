@@ -30,7 +30,7 @@
         <div id=map>
             <div id="heatmap-checkbox">
                 <label>
-                    <input type="checkbox" v-model="afficher_heatmap">
+                    <input type="checkbox">
                     Afficher la heatmap
                 </label>
             </div>

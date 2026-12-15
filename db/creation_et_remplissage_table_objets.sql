@@ -11,11 +11,11 @@ CREATE TABLE objets (
 
 INSERT INTO objets (nom, geom, fichier_image, niveau_zoom)
 VALUES 
-  ('Canon', ST_SetSRID(ST_MakePoint(2.3431236145340537, 48.88617843167782), 4326), 'canon.png', 16),
-  ('Armurerie', ST_SetSRID(ST_MakePoint(2.3691389324686254, 48.85317743642534), 4326), 'armurerie.jpg', 10),
-  ('Louise Michel', ST_SetSRID(ST_MakePoint(2.6041418545121138, 48.8532324587081), 4326), 'louise_michel.png', 9),
-  ('Boulet', ST_SetSRID(ST_MakePoint(2.369070386860893, 48.85304144989773), 4326), 'boulet.png', 10),
-  ('Traité', ST_SetSRID(ST_MakePoint(2.343104880857405, 48.8866959388633), 4326), 'traite.jpg', 16);
+  ('Canon', ST_SetSRID(ST_MakePoint(2.3431236145340537, 48.88617843167782), 4326), 'canon.png', 12),
+  ('Armurerie', ST_SetSRID(ST_MakePoint(2.3691389324686254, 48.85317743642534), 4326), 'armurerie.jpg', 16),
+  ('Louise Michel', ST_SetSRID(ST_MakePoint(2.6041418545121138, 48.8532324587081), 4326), 'louise_michel.png', 13),
+  ('Boulet', ST_SetSRID(ST_MakePoint(2.369070386860893, 48.85304144989773), 4326), 'boulet.png', 16),
+  ('Traité', ST_SetSRID(ST_MakePoint(2.343104880857405, 48.8866959388633), 4326), 'traite.jpg', 12);
 
 
 --------------------------- Création de la liste de joueur pour le Wall of Fame ----------------------
