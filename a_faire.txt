@@ -1,4 +1,1 @@
-- modifier taille boulet dans inventaire
-- adapter taile images sur la carte
-- afficher objet en fonction de leur niveau de zoom
 - compléter readme pour expliquer ce qu'on a fait

@@ -25,7 +25,8 @@ git clone https://github.com/TibereLN/Projet_WEB_Lisa_Tibere
 ### Implémentation de la base de données
 
 Nous n'avons pas implémenté le même modèle conceptuel de données proposé dans le sujet, préférant faire notre propore implémentation. 
-Etant donné le faible nombre d'objets que nous avions besoin pour notre jeu, nous n'avons pas définit de classe générale pour les objets bloqués par un code ou bien les objets bloqués par un objets car nous avons un seul objet de ces types 
+
+Etant donné le faible nombre d'objets que nous avions besoin pour notre jeu, nous n'avons pas définit de classe générale pour les différents types d'objets (bloqués par un code, bloqués par un objet) car nous avons un seul objet de ces types 
 
 #### Table **objet**
 
