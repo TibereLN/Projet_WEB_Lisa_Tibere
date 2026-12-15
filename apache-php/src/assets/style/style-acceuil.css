@@ -6,12 +6,19 @@ PALETTE DE COULEUR :
 #1A150F : noir 
 #F9F6EF : blanc
 
-/* Structure de la page : différentes boîtes et leur positionnement*/
+/* ------------------------------ Structure de la page : différentes boîtes et leur positionnement */
 body{
     display:grid;
 
     grid-template-columns: 1fr; /* 1 colonnes */
     grid-template-rows: 0.5fr 2fr 0.5fr; /* 3 lignes */
+}
+
+header, footer{
+    margin-top: 5px;
+    margin-bottom:5px;
+    margin-left:3px;
+    margin-right:3px;
 }
 
 header{
@@ -29,13 +36,35 @@ footer{
     grid-row: 2;
 
     display: grid;
-    grid-template-columns: 1fr 40vh;
-    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 1fr 40vh; /* 2 colonnes */
+    grid-template-rows: 1fr 1fr 0.2fr; /* 3 lignes */
 }
 
     #map {
+        margin-top: 5px;
+        margin-bottom:10px;
+        margin-left:3px;
+        margin-right:3px;
+    
         grid-column: 1;
-        grid-row: 1 / span 2;
+        grid-row: 1 / span 2 ;
+    }
+
+    #heatmap-checkbox {
+        margin-top: 0px;
+        margin-bottom:5px;
+        margin-left:0px;
+        margin-right:0px;
+
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    #inventory, #hall_of_fame{
+        margin-top: 5px;
+        margin-bottom:5px;
+        margin-left:3px;
+        margin-right:3px;
     }
 
     #inventory {
@@ -45,33 +74,25 @@ footer{
 
     #hall_of_fame {
         grid-column: 2;
-        grid-row: 2;
+        grid-row: 2 /span 2;
     }
 
 
-/* Couleurs des boîtes */
+/* ----------------------------------------------------------- Couleurs des boîtes */
+
 html{
     background-color: #1A150F;
 }
 
 header, footer{
-    margin-top: 5px;
-    margin-bottom:5px;
-    margin-left:3px;
-    margin-right:3px;
-    
+    padding-left: 20px;
+
     background: linear-gradient(#BF1717, #D93636);
     border-radius: 2px;
     box-shadow: 1px 1px 10px #1A150F;
 }
 
 #inventory, #hall_of_fame{
-
-    margin-top: 5px;
-    margin-bottom:5px;
-    margin-left:3px;
-    margin-right:3px;
-
     background-color: #F9F6EF;
 
     border : ridge 10px #BF1717;
@@ -81,8 +102,48 @@ header, footer{
     box-shadow: 1px 1px 5px black;
 }
 
+#heatmap-checkbox {
+    background: #F9F6EF;
 
-/* Paramètres des textes */
+    padding: 10px;
+
+    border: 5px double #1A150F;
+    border-radius: 5px;
+}
+
+.objet-popup {
+    background: #F9F6EF;
+    padding: 12px;
+
+    border-radius: 8px;
+    border: 1px solid #400101;
+    box-shadow: 0 2px 8px #1A150F;
+    
+    min-width: 150px;
+}
+
+.objet-popup form {
+    display: flex;
+    flex-direction: column;
+}
+
+.objet-popup input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.objet-popup button {
+    padding: 6px;
+    background: #F9F6EF;
+
+    border-radius: 4px;
+
+    cursor: pointer;
+}
+
+/* ----------------------------------------------------------- Paramètres des textes */
+
 html{
     font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
     color: #1A150F;
@@ -93,36 +154,6 @@ h1{
 }
 
 .objet-popup {
-    background: white;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-    min-width: 150px;
-}
-
-.objet-popup form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.objet-popup input {
-    padding: 6px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-
-.objet-popup button {
-    padding: 6px;
-    cursor: pointer;
-}
-
-#heatmap-checkbox {
-    top: 10px;
-    right: 10px;
-    z-index: 1000;
-    background: white;
-    padding: 10px;
-    border-radius: 5px;
+    font-family: 'Times New Roman', Times, serif;
+    color: #000000;
 }
