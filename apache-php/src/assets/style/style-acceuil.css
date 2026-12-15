@@ -157,3 +157,9 @@ h1{
     font-family: 'Times New Roman', Times, serif;
     color: #000000;
 }
+
+/* ----------------------------------------------------------- Paramètres des images  */
+img{
+    height: 10vh;
+    width: auto
+}
