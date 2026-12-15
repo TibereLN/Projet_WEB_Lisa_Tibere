@@ -24,9 +24,9 @@ git clone https://github.com/TibereLN/Projet_WEB_Lisa_Tibere
 
 ### Implémentation de la base de données
 
-Nous n'avons pas implémenté le même modèle conceptuel de données proposé dans le sujet, préférant faire notre propore implémentation. 
+Nous n'avons pas implémenté le même modèle conceptuel de données proposé dans le sujet, préférant faire notre propore implémentation. Etant donné le faible nombre d'objets que nous avions besoin pour notre jeu, nous n'avons pas définit de classe générale pour les différents types d'objets (bloqués par un code, bloqués par un objet, etc...) car nous avons un seul objet de ces types dans notre jeu. Nous avons simplement créer un programme qui gère chaque objet indépendamment de son type. Nous avons une fonction pour chaque interraction avec chaque objet différents. Lorsqu'on clique sur la carte, on détecte l'objet sur lequel on clique puis on passe dans un switch en fonction du nom de l'objet et chaque case gère l'appuie sur un des 5 objets. Ce code ne permets pas l'implémentation d'autres types d'objets du même type que ceux déjà présent mais est le plus simple considérant notre jeu.
 
-Etant donné le faible nombre d'objets que nous avions besoin pour notre jeu, nous n'avons pas définit de classe générale pour les différents types d'objets (bloqués par un code, bloqués par un objet) car nous avons un seul objet de ces types 
+Nous avons une fonction générale pour faire apparaître les objets sur la carte (où on passe en paramètres les attributs de l'objet contenu dans la base de données)
 
 #### Table **objet**
 
