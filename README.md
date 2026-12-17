@@ -2,7 +2,7 @@
 
 ## Présentation du projet
 
-Nous avons réalisé un escape game sur le thème de la **Commune de Paris**. 
+Nous avons réalisé un escape game sur le thème de la **Commune de Paris**.
 Il faut défendre Paris de l'invasion des soldats d'Adolphe Thiers grâce aux canons de Montmartre. Pour ce faire, il faut trouver un boulet de canon et l'utiliser.
 
 ## Consignes de déploiement
@@ -60,9 +60,9 @@ Nous avons créé un système basique d'enregistrement de score par soucis de si
 
 Attributs :
 
-1. **nom** : Le nom du joueur qui a joué une partie 
+1. **nom** : Le nom du.de la joueur.se qui a joué une partie 
 
-2. **score** : Le score du joueur
+2. **score** : Le score du.de la joueur.se
 
 ### API
 
@@ -82,7 +82,7 @@ Nous avons utilisé le le provider de tuiles de cartes.gouv avec la carte de Cas
 
 On utilise l'API implémentée dans "index.php" pour récupérer les scores et ajouter un nouveau score dans la base de données.
 
-Concernant le calcul du score du joueur finissant le jeu, nous avons simplement pris le temps que mets le joueur à jouer au jeu. Le timer se lance dès le chargement de la page et se finit lors du click sur l'objet final où le formulaire d'enregistrement du score s'affiche. Les scores s'affichent uniquement au lancement de la page donc il faut recharger la page pour afficher son score à la fin.
+Concernant le calcul du score du.de la joueur.se finissant le jeu, nous avons simplement pris le temps que mets la.le joueur.se à jouer au jeu. Le timer se lance dès le chargement de la page et se finit lors du click sur l'objet final où le formulaire d'enregistrement du score s'affiche. Les scores s'affichent uniquement au lancement de la page donc il faut recharger la page pour afficher son score à la fin.
 
 ## Solution des énigmes 
 
