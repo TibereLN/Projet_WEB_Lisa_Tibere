@@ -44,7 +44,6 @@ Flight::route('POST /api/score', function () {
     $link = Flight::get('db');
 
     // Récupération des paramètres de l'URL
-    ///////////////// TESTER POST
     $joueur = $_GET['joueur'];
     $score = $_GET['score'];
 
