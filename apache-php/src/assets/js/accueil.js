@@ -93,14 +93,7 @@ Vue.createApp({
         }
 
         // Fonction d'affichage du formulaire de l'armurerie
-        let formulaireArmurerieDejaAffiche = false;
         function afficherFormulaireArmurerie(coordonnees, nom) {
-            // Si le formulaire a déjà été affiché, on arrête la fonction
-            if (formulaireArmurerieDejaAffiche) {
-                return;
-            }
-            // On indique que le formulaire a été affiché
-            formulaireArmurerieDejaAffiche = true;
             popupElement.replaceChildren();
             const formulaire = document.createElement('form');
             formulaire.innerHTML = `

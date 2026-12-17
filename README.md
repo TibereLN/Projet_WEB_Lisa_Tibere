@@ -7,24 +7,26 @@ Il faut défendre Paris de l'invasion des soldats d'Adolphe Thiers grâce aux ca
 
 ## Consignes de déploiement
 
-1. Récuperer le projet en local. Lancer ce script dans un terminal dans le dossier voulu : 
+1. Récuperer le projet en local. Ouvir un terminal dans le dossier voulu et lancer ce script : 
 ```sh
 git clone https://github.com/TibereLN/Projet_WEB_Lisa_Tibere
 ```
 
-2. Se placer dans le répertoire et lancer le container docker correspondant avec la commande suivante dans le dossier :
+2. Se placer dans le répertoire :
+```sh
+ls .\Projet_WEB_Lisa_Tibere\
+```
+
+3. Et lancer le container docker correspondant avec la commande suivante dans le dossier :
 ```sh
 docker compose up
 ```
 
+3. Bis. Si le script de création de la base de données n'a pas fonctionné, se connecter sur _pgadmin_ et lancer le script SQL : `./db/creation_et_remplissage_table_objets.sql`
 
-3. Se connecter sur _pgadmin_ et lancer le script SQL : `./db/backup.sql`. Si ce script ne fonctionne pas, lancer le script : `./db/creation_et_remplissage_table_objets.sql`
+4. Lancer le site web `http://localhost:1234/`
 
-4. Se connecter sur le _geoserver_ et importer le workspace : `./geoserver-workspaces`
-
-5. Lancer le site web `http://localhost:1234/`
-
-6. **Jouer au jeu !**
+5. **Jouer au jeu !**
 
 ## Justification des choix techniques
 
